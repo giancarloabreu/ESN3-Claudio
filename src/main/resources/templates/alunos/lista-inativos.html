@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Alunos inativos - Universidade ESN3</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="card card-wide">
+
+        <div class="navbar">
+            <div class="nav-title">Alunos inativos</div>
+            <div class="nav-links">
+                <a th:href="@{/alunos}">Ver ativos</a>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nome</th>
+                    <th>Gênero</th>
+                    <th>Status</th>
+                    <th style="width: 120px;">Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="aluno : ${alunos}">
+                    <td th:text="${aluno.matricula}"></td>
+                    <td th:text="${aluno.nome}"></td>
+                    <td th:text="${aluno.genero}"></td>
+                    <td th:text="${aluno.active} ? 'Ativo' : 'Inativo'"></td>
+                    <td>
+                        <a th:href="@{'/alunos/reativar/' + ${aluno.id}}"
+                           class="btn btn-primary btn-sm">Reativar</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(alunos)}">
+                    <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 18px;">
+                        Nenhum aluno inativo.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

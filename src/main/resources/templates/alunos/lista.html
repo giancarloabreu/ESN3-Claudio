@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Alunos - Universidade ESN3</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="card card-wide">
+
+        <div class="navbar">
+            <div class="nav-title">Alunos ativos</div>
+            <div class="nav-links">
+                <a th:href="@{/alunos/inativos}">Ver inativos</a>
+
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}"/>
+                    <button type="submit" class="btn btn-secondary btn-sm">Sair</button>
+                </form>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+            <a th:href="@{/alunos/novo}" class="btn btn-primary btn-sm">Novo aluno</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nome</th>
+                    <th>Gênero</th>
+                    <th>Status</th>
+                    <th style="width: 160px;">Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="aluno : ${alunos}">
+                    <td th:text="${aluno.matricula}"></td>
+                    <td th:text="${aluno.nome}"></td>
+                    <td th:text="${aluno.genero}"></td>
+                    <td th:text="${aluno.active} ? 'Ativo' : 'Inativo'"></td>
+                    <td>
+                        <a th:href="@{'/alunos/editar/' + ${aluno.id}}"
+                           class="btn btn-secondary btn-sm">Editar</a>
+                        <a th:href="@{'/alunos/excluir/' + ${aluno.id}}"
+                           class="btn btn-danger btn-sm">Inativar</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(alunos)}">
+                    <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 18px;">
+                        Nenhum aluno ativo cadastrado.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

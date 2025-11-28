@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Aluno - Universidade ESN3</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="card card-wide">
+
+        <div class="navbar">
+            <div class="nav-title"
+                 th:text="${aluno.id} != null ? 'Editar aluno' : 'Novo aluno'"></div>
+            <div class="nav-links">
+                <a th:href="@{/alunos}">Voltar para lista</a>
+            </div>
+        </div>
+
+        <form th:action="@{/alunos}" th:object="${aluno}" method="post">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="form-group">
+                <label>Matrícula</label>
+                <input type="number" th:field="*{matricula}"/>
+                <div th:if="${#fields.hasErrors('matricula')}"
+                     th:errors="*{matricula}"
+                     class="field-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Nome</label>
+                <input type="text" th:field="*{nome}"/>
+                <div th:if="${#fields.hasErrors('nome')}"
+                     th:errors="*{nome}"
+                     class="field-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Gênero</label>
+                <select th:field="*{genero}">
+                    <option value="">Selecione...</option>
+                    <option value="MASCULINO">Masculino</option>
+                    <option value="FEMININO">Feminino</option>
+                    <option value="OUTROS">Outros</option>
+                </select>
+                <div th:if="${#fields.hasErrors('genero')}"
+                     th:errors="*{genero}"
+                     class="field-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <label class="switch">
+                    <input type="checkbox" th:field="*{active}" class="switch-input"/>
+                    <span class="switch-track">
+            <span class="switch-thumb"></span>
+        </span>
+                    <span th:text="*{active} ? 'Ativo' : 'Inativo'"></span>
+                </label>
+            </div>
+
+            <div class="actions">
+                <a th:href="@{/alunos}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

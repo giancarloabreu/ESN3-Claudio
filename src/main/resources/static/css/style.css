@@ -1,0 +1,360 @@
+:root {
+    --bg: #f5f5f7;
+    --bg-card: #ffffff;
+    --primary: #007aff;
+    --primary-soft: rgba(0,122,255,0.1);
+    --text-main: #1c1c1e;
+    --text-muted: #6e6e73;
+    --border-soft: #e5e5ea;
+    --danger: #ff3b30;
+    --success: #34c759;
+    --radius-lg: 18px;
+    --shadow-soft: 0 18px 40px rgba(0,0,0,0.08);
+    --transition-fast: 0.2s ease-out;
+    --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background: radial-gradient(circle at top, #fdfdfd 0, #f5f5f7 45%, #d9d9e0 100%);
+    color: var(--text-main);
+}
+
+/* Layout centralizado */
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 28px;
+    box-shadow:
+        0 18px 40px rgba(15, 15, 30, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.6);
+    padding: 30px 26px 26px;
+    max-width: 420px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+}
+
+.card.card-wide {
+    max-width: 960px;
+}
+
+/* Cabeçalho */
+
+.card-header {
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.card-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Formulário */
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid var(--border-soft);
+    outline: none;
+    font-size: 14px;
+    background: #fbfbfd;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+    background: #ffffff;
+}
+
+/* Mensagens */
+
+.alert {
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.alert-success {
+    background: #e8f9ee;
+    color: #1a7f3b;
+    border: 1px solid #c2f0d2;
+}
+
+.alert-error {
+    background: #ffeef0;
+    color: #b00016;
+    border: 1px solid #ffd3d8;
+}
+
+.field-error {
+    color: #b00016;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Botões */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(0,122,255,0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 11px 26px rgba(0,122,255,0.45);
+}
+
+.btn-secondary {
+    background: #f2f2f7;
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background: #e5e5ea;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(255,59,48,0.35);
+}
+
+.btn-link {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--primary);
+}
+
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* Layout de ações */
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+/* “Toggle” estilo iOS */
+
+/* Estado ativo: “líquido” azul */
+.switch-input:checked + .switch-track {
+    background: linear-gradient(135deg, rgba(0,122,255,0.8), rgba(88, 180, 255, 0.9));
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 18px rgba(0,122,255,0.55);
+}
+
+.switch-input:checked + .switch-track .switch-thumb {
+    transform: translateX(18px);
+    box-shadow:
+        0 4px 12px rgba(0,122,255,0.7),
+        0 0 0 1px rgba(255,255,255,0.95);
+}
+
+/* Tabelas */
+
+.table-container {
+    overflow: auto;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 100%;
+}
+
+th, td {
+    padding: 10px 12px;
+    font-size: 13px;
+    text-align: left;
+}
+
+th {
+    background: #f9f9fb;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-soft);
+}
+
+tbody tr:nth-child(even) {
+    background: #fbfbfd;
+}
+
+tbody tr:hover {
+    background: #f2f2f7;
+}
+
+/* Navbar simples */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.nav-title {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* ===========================
+   TOGGLE LIQUID GLASS (iOS-LIKE)
+   =========================== */
+
+.switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.switch-input {
+    /* deixa invisível mas clicável pela label */
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* “Pílula” de vidro */
+.switch-track {
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+        0 6px 14px rgba(0,0,0,0.25),
+        0 0 0 1px rgba(255,255,255,0.4);
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    transition:
+        background 0.25s ease-out,
+        box-shadow 0.25s ease-out,
+        border-color 0.25s ease-out;
+}
+
+/* Bolinha de vidro */
+.switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #e8ecff);
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.25),
+        0 0 0 1px rgba(255,255,255,0.9);
+    transition:
+        transform 0.25s ease-out,
+        box-shadow 0.25s ease-out;
+}
+
+/* ESTADO ATIVO – usando ~ para ser mais tolerante com estrutura */
+.switch-input:checked ~ .switch-track {
+    background: linear-gradient(135deg, rgba(0,122,255,0.9), rgba(88, 180, 255, 0.95));
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 8px 18px rgba(0,122,255,0.6),
+        0 0 0 1px rgba(255,255,255,0.5);
+}
+
+.switch-input:checked ~ .switch-track .switch-thumb {
+    transform: translateX(18px);
+    box-shadow:
+        0 4px 12px rgba(0,122,255,0.7),
+        0 0 0 1px rgba(255,255,255,0.95);
+}
